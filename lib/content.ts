@@ -34,6 +34,8 @@ timeout_seconds = 120
 [ocr]
 providers = ["tesseract"]   # \`parsextract process --bina\` puts "bina" in front for one run
 dpi = 300
+compute_confidence = false  # extra pass; confidence stays null when false
+# Optional Bina engine (CC BY-NC 4.0: NON-COMMERCIAL use only). Setup: docs/bina.md
 # bina_model_dir = "models/bina"
 # bina_reader = "reader.onnx"   # or "reader.int8.onnx" (faster, slightly less accurate)
 # bina_single = false           # true = main detector only (about 2x faster, weaker on tables)
@@ -42,8 +44,10 @@ dpi = 300
 [ai]
 enabled = false      # documents are only sent to external services when this is true
 max_pages = 20
+max_retries = 2
 temperature = 0.0    # transcription should be deterministic
 max_tokens = 4096    # per page; a reply cut at this limit is rejected
+# Which models are used, and in which order, is decided by the AI_<n>_* slots in .env.
 
 [validation]
 min_chars = 20
@@ -462,7 +466,7 @@ AI_2_MODEL=...`,
     group: "Configuration",
     nav: "Config file",
     title: "Config file",
-    lead: "parsextract init creates config/parsextract.toml. Point to another file with --config.",
+    lead: "parsextract init creates a sample config/parsextract.toml; all accepted keys are shown below. Point to another file with --config.",
     blocks: [
       { t: "code", lang: "toml", title: "config/parsextract.toml", code: TOML_TEMPLATE },
       { t: "h3", text: "Sections" },
@@ -521,12 +525,12 @@ AI_2_MODEL=...`,
           ["text_raw", "The page text before spacing normalisation."],
           ["confidence", "null unless the engine reports one."],
           ["internal_quality_score", "A heuristic, not accuracy."],
-          ["lexicon", "The lexicon coverage block (for documents not read natively)."],
+          ["lexicon", "The lexicon block: coverage for measured documents, or the words learned from a trusted native file."],
           ["meta.tables", "Table structure from PPTX slides."],
           ["meta.notes", "Speaker notes from PPTX slides."],
         ],
       },
-      { t: "p", text: "The full schema is described in section 12 of docs/ARCHITECTURE.md in the repository." },
+      { t: "p", text: "The full schema is described in section 10.1 (Per-document JSON) of docs/ARCHITECTURE.md in the repository." },
       { t: "h3", text: "Known limitations" },
       {
         t: "list",
@@ -622,20 +626,39 @@ parsextract process -v`,
   {
     slug: "release",
     group: "Guides",
-    nav: "Release 1.1.1",
-    title: "Release 1.1.1",
-    lead: "The latest published release of the repository, dated 2026-12-12.",
+    nav: "Release 1.1.3",
+    title: "Release 1.1.3",
+    lead: "The latest published release of the repository, dated 2026-12-12. It corrects the package version metadata so the installed CLI reports the right version.",
     blocks: [
-      { t: "h3", text: "Changed" },
+      { t: "h3", text: "Fixed" },
       {
         t: "list",
         items: [
-          "Renamed the PyPI distribution package from parsextract to ocr-farsi.",
-          "Updated installation commands to use pip install ocr-farsi.",
-          "Kept the Python package name and CLI command as parsextract.",
+          "Corrected the version in the package metadata (`pyproject.toml`) and in the Python package (`parsextract.__version__`).",
+          "The installed CLI now reports the correct version: `parsextract --version` prints `parsextract 1.1.3`.",
         ],
       },
-      { t: "code", lang: "bash", code: "pip install --upgrade ocr-farsi" },
+      {
+        t: "note",
+        kind: "info",
+        text: "Source: GitHub PR #22. Release page: `https://github.com/aliyazdanpanah-beep/ocr-farsi/releases/tag/v1.1.3`.",
+      },
+      {
+        t: "code",
+        lang: "bash",
+        code: `pip install --upgrade ocr-farsi
+parsextract --version`,
+      },
+      { t: "h3", text: "Earlier release: v1.1.1 (historical)" },
+      { t: "p", text: "These changes shipped in v1.1.1, not in v1.1.3, and remain in effect:" },
+      {
+        t: "list",
+        items: [
+          "Renamed the PyPI distribution package from `parsextract` to `ocr-farsi`.",
+          "Updated installation commands to use `pip install ocr-farsi`.",
+          "Kept the Python package name and CLI command as `parsextract`.",
+        ],
+      },
     ],
   },
 ];

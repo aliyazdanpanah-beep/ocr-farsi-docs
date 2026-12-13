@@ -23,7 +23,7 @@ export default function Home() {
           <div className="hero-copy">
             <a className="pill glass" href={SITE.release} target="_blank" rel="noreferrer">
               <b>v{SITE.version}</b>
-              <span>PyPI package is now ocr-farsi</span>
+              <span>PyPI: ocr-farsi</span>
             </a>
             <h1>{SITE.tagline}</h1>
             <p className="hero-lead">
