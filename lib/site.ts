@@ -1,7 +1,7 @@
 export const SITE = {
   name: "OCR-FARSI",
   pkg: "ocr-farsi",
-  version: "1.1.4",
+  version: "1.2.4",
   repo: "https://github.com/aliyazdanpanah-beep/ocr-farsi",
   release: "https://github.com/aliyazdanpanah-beep/ocr-farsi/releases/tag/v1.1.4",
   tagline: "Persian documents in. Clean JSON out.",
