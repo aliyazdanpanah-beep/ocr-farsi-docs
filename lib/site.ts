@@ -3,7 +3,7 @@ export const SITE = {
   pkg: "ocr-farsi",
   version: "1.2.4",
   repo: "https://github.com/aliyazdanpanah-beep/ocr-farsi",
-  release: "https://github.com/aliyazdanpanah-beep/ocr-farsi/releases/tag/v1.1.4",
+  release: "https://github.com/aliyazdanpanah-beep/ocr-farsi/releases/tag/v1.2.4",
   tagline: "Persian documents in. Clean JSON out.",
   description:
     "Open-source, configurable text extraction for Persian documents (PDF, Word, Excel, PowerPoint and images) into structured JSON. The ingestion layer for RAG pipelines.",
